@@ -1,41 +1,27 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider } from "./AuthContext.jsx";
-import { useAuth } from "./useAuth";
+import { AuthProvider, useAuth } from "./AuthContext";
 import LoginPage from "./pages/LoginPage";
 import WorldsPage from "./pages/WorldsPage";
 import LevelPage from "./pages/LevelPage";
 import LeaderboardPage from "./pages/LeaderboardPage";
-import AdminWorldsPage from "./pages/Admin/AdminWorldsPage";
-import AdminLevelsPage from "./pages/Admin/AdminLevelPage";
-import LevelFormPage from "./pages/Admin/LevelFormPage";
+import AdminWorldsPage from "./pages/admin/AdminWorldsPage";
+import AdminLevelsPage from "./pages/admin/AdminLevelsPage";
+import LevelFormPage from "./pages/admin/LevelFormPage";
+import AdminWorldsPage from "./pages/admin/AdminWorldsPage";
+import AdminLevelsPage from "./pages/admin/AdminLevelsPage";
+import LevelFormPage from "./pages/admin/LevelFormPage";
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
 
-  if (loading) {
-    return (
-      <div className="app">
-        <main className="page">
-          <p className="muted">Loading your account...</p>
-        </main>
-      </div>
-    );
-  }
+  if (loading) return <p>Loading...</p>;
   return user ? children : <Navigate to="/login" replace />;
 }
 
 function AdminRoute({ children }) {
   const { user, loading } = useAuth();
 
-  if (loading) {
-    return (
-      <div className="app">
-        <main className="page">
-          <p className="muted">Loading your account...</p>
-        </main>
-      </div>
-    );
-  }
+  if (loading) return <p>Loading...</p>;
   if (!user) return <Navigate to="/login" replace />;
   return user.isAdmin ? children : <Navigate to="/" replace />;
 }

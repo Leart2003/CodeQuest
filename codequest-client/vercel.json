@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://baguette-humbly-graveness.ngrok-free.dev/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://YOUR-TUNNEL-DOMAIN/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
